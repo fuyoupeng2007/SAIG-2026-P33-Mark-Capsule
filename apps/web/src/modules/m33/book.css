@@ -1,0 +1,381 @@
+.album33,
+.album33 * {
+  box-sizing: border-box;
+}
+.album33 {
+  --deep: #173e40;
+  --soft: #657977;
+  --hot: #ac462e;
+  --neutral: #edece2;
+  --light: #fffaf0;
+  color: var(--deep);
+  width: 100%;
+  max-width: 730px;
+  margin: 0 auto;
+  font:
+    14px/1.45 "Microsoft YaHei",
+    sans-serif;
+  outline: none;
+  isolation: isolate;
+}
+.album33 .albumTop,
+.album33 .bookNav,
+.album33 .bookDots,
+.album33 .albumFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.album33 .albumTop {
+  justify-content: space-between;
+  color: var(--soft);
+  letter-spacing: 0.1em;
+  display: none;
+}
+.album33 .stage33 {
+  position: relative;
+  aspect-ratio: 1500/1280;
+  width: 100%;
+  perspective: 1650px;
+  perspective-origin: 50% 45%;
+  isolation: isolate;
+  touch-action: pan-x pinch-zoom;
+  box-shadow:
+    0 1px 0 #d4c6b1,
+    0 5px 0 -1px #f8f1e6,
+    0 6px 0 -1px #d3c6b1,
+    0 11px 0 -3px #fff9ea,
+    0 12px 0 -3px #d6c8b2,
+    0 15px 38px #1733332b;
+  border-radius: 5px;
+  background: #fff9ef;
+}
+.album33 .stage33:before,
+.album33 .stage33:after {
+  content: "";
+  display: block;
+  width: 2.2%;
+  height: 5.3%;
+  border-radius: 40%;
+  position: absolute;
+  left: 19%;
+  top: -2%;
+  background: linear-gradient(
+    90deg,
+    #77512b,
+    #ffde96 34%,
+    #987052 80%,
+    #6b5139
+  );
+  box-shadow: 0 3px 2px #38210e77;
+  z-index: 8;
+}
+.album33 .stage33:after {
+  left: 79%;
+}
+.album33 .sheet33 {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 1%;
+  border-radius: 5px;
+  backface-visibility: hidden;
+  background: #fffaf0;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+.album33 .sheet33 canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.album33 .fade33 {
+  animation: postcard-fade 0.71s ease both;
+}
+@keyframes postcard-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.album33 .bookNav {
+  justify-content: space-between;
+  gap: 4px;
+  margin: 21px auto 2px;
+  width: 100%;
+}
+.album33 button,
+.mark33 .album33 button {
+  border: 0;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 32px;
+  padding: 7px 11px;
+  background: var(--neutral);
+  color: var(--deep);
+  min-height: 34px;
+  font:
+    600 13px/1.4 "Microsoft YaHei",
+    sans-serif;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+.album33 button:enabled:hover {
+  filter: brightness(0.94);
+}
+.album33 button:focus-visible {
+  outline: 2px solid #cb6d47;
+  outline-offset: 2px;
+}
+.album33 button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.album33 .bookDots button {
+  color: var(--soft);
+  background: transparent;
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  font: 600 14px Georgia;
+}
+.album33 .bookDots button[aria-current="true"] {
+  color: white;
+  background: #b3492d;
+}
+.album33 .albumFoot {
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.album33 .albumFoot button {
+  background: transparent;
+  color: var(--soft);
+}
+.album33 .albumFoot button.expand33 {
+  background: var(--deep);
+  color: var(--light);
+  padding: 8px 20px;
+}
+.album33 .wheelHint {
+  text-align: center;
+  color: var(--soft);
+  font-size: 13px;
+}
+.album33 .sr33 {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+dialog.albumDialog33 {
+  position: fixed;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, #315b54, #0c302f 98%);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pinch-zoom;
+}
+dialog.albumDialog33[open] {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+}
+html:has(dialog.albumDialog33[open]) {
+  overflow: hidden;
+}
+.albumDialog33::backdrop {
+  background: #0e302f;
+}
+.album33.open33 {
+  --deep: #fff4d6;
+  --neutral: #ffffff1c;
+  --soft: #f3e8d4;
+  --light: #143e3f;
+  max-width: none;
+  width: min(92vw, 820px, calc((100dvh - 224px) * 1.171875));
+  min-width: min(88vw, 365px);
+  padding: 13px 0;
+  outline: 0;
+}
+.album33.open33 .albumTop {
+  display: flex;
+  margin: 0 0 25px;
+  font:
+    600 17px/1.45 "KaiTi",
+    "Microsoft YaHei",
+    serif;
+}
+.album33.open33 .albumFoot {
+  margin: 6px auto;
+}
+.album33.open33 .albumFoot button {
+  background: #fff4d6;
+  color: #173e40;
+  padding: 6px 20px;
+}
+.album33.open33 .bookNav {
+  margin-top: 24px;
+}
+.album33.open33 .stage33 {
+  box-shadow:
+    0 1px 0 #d4c6b1,
+    0 6px 0 -1px #f8f1e6,
+    0 8px 0 -1px #d3c6b1,
+    0 12px 0 -3px #fff9ea,
+    0 13px 0 -3px #d6c8b2,
+    0 35px 56px #041c1d67;
+}
+.album33.open33 .wheelHint {
+  opacity: 0.83;
+}
+@media (max-width: 480px), (min-width: 851px) and (max-width: 1050px) {
+  .album33 .bookDots button {
+    width: 25px;
+    font-size: 12px;
+    min-height: 28px;
+  }
+  .album33 .bookNav > button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .album33.open33 .albumTop {
+    font-size: 15px;
+  }
+  .album33.open33 .stage33 {
+    margin: 10px 0;
+  }
+}
+@media (max-width: 360px) {
+  .album33 .bookDots button {
+    width: 21px;
+    font-size: 11px;
+  }
+  .album33 .bookNav > button {
+    padding: 6px 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album33 .sheet33,
+  .album33 .sheet33:after {
+    animation: none;
+  }
+}
+
+dialog.albumDialog33 {
+  isolation: isolate;
+  background: #10202a;
+  overflow-x: hidden;
+}
+dialog.albumDialog33:before,
+dialog.albumDialog33:after {
+  content: "";
+  position: fixed;
+  inset: -32px;
+  z-index: -1;
+  pointer-events: none;
+}
+dialog.albumDialog33:before {
+  background: var(--view33) center/cover;
+  filter: blur(21px) saturate(0.84);
+  opacity: 0.77;
+}
+dialog.albumDialog33:after {
+  background:
+    radial-gradient(ellipse at 50% 25%, #0e172530, #0c1824b3 72%),
+    linear-gradient(0deg, #0414218f, transparent 57%);
+}
+dialog.albumDialog33 .open33 {
+  width: min(91vw, 850px, calc((100dvh - 214px) * 1.171875));
+  padding: 14px 0 12px;
+  min-width: min(88vw, 354px);
+  outline: none !important;
+}
+.album33.open33 .stage33:before,
+.album33.open33 .stage33:after {
+  display: none;
+}
+.album33.open33 .albumTop {
+  margin: 0 0 15px;
+  letter-spacing: 0.02em;
+  color: #fff7e8;
+}
+.album33.open33 .filmTitle33 {
+  font:
+    clamp(22px, 3.2vh, 35px)/1.3 STXingkai,
+    KaiTi,
+    serif;
+  letter-spacing: 0.06em;
+}
+.album33.open33 .exit33 {
+  background: transparent;
+  border: 1px solid #fff7e675;
+  padding: 7px 17px;
+  font-weight: 500;
+}
+.album33.open33 .bookNav {
+  margin-top: 21px;
+}
+.album33.open33 .bookDots {
+  gap: 6px;
+}
+.album33.open33 .bookDots button {
+  width: clamp(14px, 3.7vw, 34px);
+  height: 32px;
+  position: relative;
+  font-size: 0;
+  color: transparent;
+  background: transparent;
+}
+.album33.open33 .bookDots button:before {
+  content: "";
+  height: 3px;
+  width: 100%;
+  border-radius: 4px;
+  background: #fff7df4d;
+}
+.album33.open33 .bookDots button[aria-current="true"]:before {
+  background: #ffdda3;
+  height: 5px;
+}
+.album33.open33 .albumFoot button {
+  color: #faefd9;
+  background: #12222e48;
+  border: 1px solid #ffefd444;
+  padding: 8px 21px;
+  font-weight: 500;
+}
+.album33.open33 .albumFoot button:first-child {
+  background: #ffe4af;
+  color: #382d21;
+}
+.album33.open33 .wheelHint {
+  color: #fff4dbdd;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+}
+@media (max-width: 450px) {
+  .album33.open33 .filmTitle33 {
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+  .album33.open33 .exit33 {
+    padding: 6px 10px;
+  }
+  .album33.open33 .bookDots {
+    gap: 4px;
+  }
+}

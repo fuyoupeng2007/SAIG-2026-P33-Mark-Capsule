@@ -1,0 +1,18 @@
+{
+  "name": "mark-capsule-33",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build33.mjs index.html",
+    "start": "node server.ts",
+    "test": "node --test tests/letter.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "lucide-react": "^1.94.0",
+    "vite": "^7.3.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "express": "^5.3.0"
+  }
+}
